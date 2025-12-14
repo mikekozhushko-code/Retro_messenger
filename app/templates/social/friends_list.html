@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="dashboard-ui">
+    
+    <div class="search-section">
+        <p>> FIND PLAYERS:</p>
+        <form action="{{ url_for('social.friends_list') }}" method="POST" style="display: flex; gap: 10px;">
+            <input type="text" name="search_query" placeholder="Enter Nickname..." required style="margin-bottom: 0;">
+            <button type="submit" class="pixel-btn" style="padding: 10px;">🔍</button>
+        </form>
+
+       {% if search_results %}
+            <div class="results-list">
+                <p style="font-size: 10px; margin-top: 10px;">FOUND:</p>
+                {% for user in search_results %}
+                    <div class="friend-card">
+                        <span>👤 {{ user.nickname }}</span>
+                        
+                        {% if user.id not in connected_ids %}
+                            <a href="{{ url_for('social.add_friend', user_id=user.id) }}" class="pixel-btn small green">+ ADD</a>
+                        {% else %}
+                            <span style="font-size: 8px; color: #777;">[ADDED]</span>
+                        {% endif %}
+                        
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="separator">====================</div>
+
+    {% if requests %}
+    <div class="requests-section">
+        <p class="blink" style="color: yellow;">> INCOMING REQUESTS! <</p>
+        {% for user, friendship_id in requests %}
+            <div class="friend-card request">
+                <span>{{ user.nickname }}</span>
+                <div class="actions">
+                    <a href="{{ url_for('social.accept_request', friendship_id=friendship_id) }}" class="pixel-btn small green">YES</a>
+                    <a href="{{ url_for('social.reject_request', friendship_id=friendship_id) }}" class="pixel-btn small red">NO</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    <div class="separator">====================</div>
+    {% endif %}
+
+    <div class="friends-list">
+        <p>> YOUR FRIENDS [{{ friends|length }}]:</p>
+        
+        {% if friends %}
+            {% for friend in friends %}
+                <div class="friend-card">
+                    <div class="info">
+                        <div class="list-avatar">
+                            <img src="{{ url_for('static', filename='images/avatars/' + friend.avatar_url) }}" 
+                                onerror="this.src='https://placehold.co/30x30/000000/00FF00?text=USER';">
+                        </div>
+                        <span class="name">{{ friend.nickname }}</span>
+                        <span class="lvl">LVL.{{ friend.tamagotchi.level if friend.tamagotchi else 1 }}</span>
+                        
+                        {% set unread = friend.messages_sent.filter_by(receiver_id=current_user.id, is_read=False).count() %}
+                        {% if unread > 0 %}
+                            <span class="blink" style="color: yellow; font-size: 8px;">[MSG: {{ unread }}]</span>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="actions">
+                        <a href="{{ url_for('chat.chat_room', username=friend.nickname) }}" class="pixel-btn small">MSG</a>
+                        
+                        <a href="{{ url_for('social.remove_friend', friend_id=friend.id) }}" 
+                           class="pixel-btn small red"
+                           onclick="return confirm('DELETE FRIEND? ARE YOU SURE?');">X</a>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p style="text-align: center; color: #777; font-size: 10px;">
+                (List empty... Use search to find players)
+            </p>
+        {% endif %}
+    </div>
+
+    <br>
+    <a href="{{ url_for('main.dashboard') }}" style="text-decoration: none; font-size: 12px;">
+        < BACK TO MENU >
+    </a>
+
+</div>
+{% endblock %}

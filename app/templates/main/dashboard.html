@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="dashboard-ui">
+    
+    <div class="status-bar">
+        <div class="player-info">
+            <img src="{{ url_for('static', filename='images/avatars/' + current_user.avatar_url) }}" 
+                 class="mini-avatar"
+                 onerror="this.src='https://placehold.co/40x40/000000/00FF00?text=USER';">
+            
+            <span class="nickname">{{ current_user.nickname }}</span>
+        </div>
+
+        <div class="currency">
+            CREDITS: <span style="color: #ffff00;">{{ current_user.coins }}</span> 🪙
+        </div>
+    </div>
+
+    <div class="separator">====================</div>
+
+    <div class="main-menu">
+        <p class="menu-label">> SELECT OPTION:</p>
+
+        <a href="{{ url_for('social.friends_list') }}" class="menu-item active">
+            <span class="cursor">▶</span> MESSAGES 
+            {% if unread_count > 0 %}
+                <span class="badge blink" style="color: yellow;">[{{ unread_count }}]</span>
+            {% else %}
+                <span class="badge">[0]</span>
+            {% endif %}
+        </a>
+
+        <a href="{{ url_for('social.friends_list') }}" class="menu-item">
+            <span class="cursor"> </span> FRIENDS LIST
+        </a>
+
+        <a href="{{ url_for('tamagotchi.my_pet') }}" class="menu-item">
+            <span class="cursor"> </span> MY PET (TAMAGOTCHI)
+        </a>
+
+        <a href="{{ url_for('tamagotchi.shop') }}" class="menu-item">
+            <span class="cursor"> </span> SHOP
+        </a>
+
+        <a href="{{ url_for('main.achievements') }}" class="menu-item">
+            <span class="cursor"> </span> ACHIEVEMENTS
+        </a>
+        
+        {% set now = datetime.utcnow() %}
+        {% if current_user.last_daily_bonus is none or (now - current_user.last_daily_bonus).total_seconds() > 86400 %}
+             <a href="{{ url_for('main.daily_bonus') }}" class="menu-item blink" style="color: yellow;">
+                <span class="cursor">🎁</span> COLLECT BONUS!
+            </a>
+        {% else %}
+             <div class="menu-item disabled">
+                <span class="cursor">⏳</span> BONUS NOT READY
+            </div>
+        {% endif %}
+
+        <a href="{{ url_for('main.settings') }}" class="menu-item">
+            <span class="cursor"> </span> SETTINGS
+        </a>
+    </div>
+    <div class="system-status blink">
+        SYSTEM ONLINE...
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="pixel-box"> <h2 style="text-align: center; color: #ffff00;">> REGISTRATION <</h2>
+    
+    <form action="{{ url_for('auth.register') }}" method="POST" class="retro-form">
+        <label>NAME:</label>
+        <input type="text" name="first_name" required>
+        
+        <label>SURNAME:</label>
+        <input type="text" name="last_name" required>
+        
+        <label>NICKNAME:</label>
+        <input type="text" name="nickname" required>
+        
+        <label>EMAIL:</label>
+        <input type="email" name="email" required>
+        
+        <label>PASSWORD:</label>
+        <input type="password" name="password" required placeholder="A-Z, 0-9, >6 chars">
+        
+        <label>CONFIRM:</label>
+        <input type="password" name="confirm_password" required>
+        
+        <br><br>
+        <div style="text-align: center;">
+            <button type="submit" class="pixel-btn">START GAME (REGISTER)</button>
+        </div>
+    </form>
+    
+    <p style="text-align: center;">
+        <a href="{{ url_for('auth.login') }}">ALREADY A PLAYER? LOGIN</a>
+    </p>
+</div>
+{% endblock %}

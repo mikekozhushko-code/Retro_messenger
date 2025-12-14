@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Retro Messenger</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="{{ current_user.current_theme if current_user.is_authenticated else 'theme-classic' }}">
+
+    <div class="arcade-cabinet">
+        <div class="marquee">
+            <h1>PIXEL CHAT 3000</h1>
+        </div>
+
+        <div class="screen-bezel">
+            <div class="crt-screen">
+                <div class="scanlines"></div>
+                <div class="screen-content">
+                    
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            <div class="system-message">
+                            {% for category, message in messages %}
+                                <p class="{{ category }}">> {{ message }}</p>
+                            {% endfor %}
+                            </div>
+                        {% endif %}
+                    {% endwith %}
+                    
+                    {% block content %}{% endblock %}
+
+                    <div id="exit-modal" class="modal-overlay" style="display: none;">
+                        <div class="modal-box">
+                            <p style="color: red; margin-bottom: 20px;">SYSTEM ALERT!</p>
+                            <p>QUIT GAME?</p>
+                            <br>
+                            <div class="modal-buttons">
+                                <a href="{{ url_for('auth.logout') }}" class="pixel-btn">YES</a>
+                                <button onclick="closeModal()" class="pixel-btn">NO</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="control-panel">
+            {% if current_user.is_authenticated %}
+                <div class="d-pad">
+                    </div>
+                
+                <div class="action-buttons">
+                    <a href="{{ url_for('main.dashboard') }}" class="btn-retro red">MENU</a>
+                    <a href="{{ url_for('tamagotchi.my_pet') }}" class="btn-retro green">PET</a>
+                    
+                    <div onclick="openModal()" class="btn-retro blue" style="cursor: pointer;">EXIT</div>
+                </div>
+            {% else %}
+                {% endif %}
+        </div>
+    </div> <div id="exit-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-box">
+            <h3 style="color: red; margin-bottom: 20px;">SYSTEM ALERT!</h3>
+            <p>DO YOU WANT TO QUIT?</p>
+            <br>
+            <div class="modal-buttons">
+                <a href="{{ url_for('auth.logout') }}" class="pixel-btn red">YES, LOGOUT</a>
+                <button onclick="closeModal()" class="pixel-btn">NO, STAY</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal() {
+   
+            const modal = document.getElementById('exit-modal');
+            if (modal) {
+                modal.style.display = 'flex';
+            } else {
+                console.error("Error: Modal not found!");
+            }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('exit-modal');
+            if (modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+
+</body>
+</html>

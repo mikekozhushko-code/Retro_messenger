@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="achievements-screen">
+    
+    <div class="screen-header">
+        <h2>TROPHY ROOM</h2>
+        <p>UNLOCKED: {{ current_user.achievements|length }} / {{ achievements|length }}</p>
+    </div>
+
+    <div class="achievements-list">
+        {% for ach in achievements %}
+            {% set is_unlocked = ach in current_user.achievements %}
+            
+            <div class="ach-card {% if is_unlocked %}unlocked{% else %}locked{% endif %}">
+                <div class="ach-icon">
+                    {{ ach.icon_code }}
+                </div>
+                <div class="ach-info">
+                    <span class="ach-title">{{ ach.title }}</span>
+                    <span class="ach-desc">{{ ach.description }}</span>
+                    {% if is_unlocked %}
+                        <span class="ach-status completed">COMPLETED</span>
+                    {% else %}
+                        <span class="ach-status">REWARD: {{ ach.reward_coins }} 🪙</span>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <br>
+    <a href="{{ url_for('main.dashboard') }}" class="back-link">< BACK TO MENU</a>
+</div>
+{% endblock %}

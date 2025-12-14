@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="chat-interface">
+    
+    <div class="chat-header">
+        <a href="{{ url_for('social.friends_list') }}" class="back-btn"><</a>
+        
+        <img src="{{ url_for('static', filename='images/avatars/' + friend.avatar_url) }}" 
+             style="width: 25px; height: 25px; border: 1px solid var(--pixel-ink); margin-right: 10px; image-rendering: pixelated;"
+             onerror="this.src='https://placehold.co/30x30/000000/00FF00?text=USER';">
+        
+        <span>{{ friend.nickname }}</span> <div class="connection-status blink" style="margin-left: auto;">●</div>
+    </div>
+
+    <div class="messages-container" id="msgContainer">
+        {% for msg in messages %}
+            {% if msg.sender_id == current_user.id %}
+                <div class="message-wrapper sent">
+                    <div class="message-bubble">
+                        {{ msg.body }}
+                    </div>
+                    <span class="timestamp">{{ msg.timestamp.strftime('%H:%M') }}</span>
+                </div>
+            {% else %}
+                <div class="message-wrapper received">
+                    <div class="message-bubble">
+                        {{ msg.body }}
+                    </div>
+                    <span class="timestamp">{{ msg.timestamp.strftime('%H:%M') }}</span>
+                </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+
+    <form action="" method="POST" class="chat-input-area">
+        <input type="text" name="message_body" placeholder="TYPE MESSAGE..." required autocomplete="off" autofocus>
+        <button type="submit" class="pixel-btn send-btn">SEND</button>
+    </form>
+
+</div>
+
+<script>
+    var container = document.getElementById("msgContainer");
+    container.scrollTop = container.scrollHeight;
+</script>
+{% endblock %}

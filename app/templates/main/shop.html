@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="shop-screen">
+    
+    <div class="shop-header">
+        <h2>ITEM SHOP</h2>
+        <div class="wallet">
+            YOUR COINS: <span style="color: #ffff00;">{{ current_user.coins }} 🪙</span>
+        </div>
+    </div>
+
+    <div class="items-grid">
+        
+        <div class="shop-card">
+            <div class="item-preview">( ^_^ )</div>
+            <div class="item-info">
+                <span class="name">DEFAULT</span>
+                <span class="price">FREE</span>
+            </div>
+            <a href="{{ url_for('tamagotchi.unequip') }}" class="pixel-btn small">EQUIP</a>
+        </div>
+
+        {% for item in items %}
+            <div class="shop-card {% if item in current_user.items %}owned{% endif %}">
+                <div class="item-preview">{{ item.image_code }}</div>
+                
+                <div class="item-info">
+                    <span class="name">{{ item.name }}</span>
+                    <span class="price">{{ item.price }} 🪙</span>
+                </div>
+
+                <div class="card-actions">
+                    {% if item in current_user.items %}
+                        {% if current_user.tamagotchi.current_skin_id == item.id %}
+                            <button class="pixel-btn small disabled" disabled>EQUIPPED</button>
+                        {% else %}
+                            <a href="{{ url_for('tamagotchi.equip_item', item_id=item.id) }}" class="pixel-btn small blue">EQUIP</a>
+                        {% endif %}
+                    {% else %}
+                        {% if current_user.coins >= item.price %}
+                            <a href="{{ url_for('tamagotchi.buy_item', item_id=item.id) }}" class="pixel-btn small green">BUY</a>
+                        {% else %}
+                            <button class="pixel-btn small disabled" disabled>NO CASH</button>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <br>
+    <a href="{{ url_for('main.dashboard') }}" class="back-link">< BACK TO MENU</a>
+</div>
+{% endblock %}

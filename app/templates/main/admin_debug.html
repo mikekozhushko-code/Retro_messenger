@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="admin-screen">
+    <h2 style="color: red; text-align: center;">>> SYSTEM CORE DUMP <<</h2>
+    
+    <div class="db-section">
+        <h3>[ USERS_TABLE ]</h3>
+        <table class="retro-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>NICK</th>
+                    <th>EMAIL</th>
+                    <th>COINS</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in users %}
+                <tr>
+                    <td>{{ u.id }}</td>
+                    <td>{{ u.nickname }}</td>
+                    <td>{{ u.email }}</td>
+                    <td>{{ u.coins }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="db-section">
+        <h3>[ PETS_TABLE ]</h3>
+        <table class="retro-table">
+            <thead>
+                <tr>
+                    <th>OWNER</th>
+                    <th>NAME</th>
+                    <th>LVL</th>
+                    <th>HP/CL/HA</th>
+                    <th>SICK?</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in pets %}
+                <tr>
+                    <td>{{ p.user_id }}</td>
+                    <td>{{ p.name }}</td>
+                    <td>{{ p.level }}</td>
+                    <td>{{ p.hunger }}/{{ p.cleanliness }}/{{ p.happiness }}</td>
+                    <td style="color: {{ 'red' if p.is_sick else 'green' }}">
+                        {{ 'YES' if p.is_sick else 'NO' }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="db-section">
+        <h3>[ SHOP_ITEMS ]</h3>
+        <table class="retro-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>NAME</th>
+                    <th>PRICE</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in items %}
+                <tr>
+                    <td>{{ i.id }}</td>
+                    <td>{{ i.name }}</td>
+                    <td>{{ i.price }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <br>
+    <div style="text-align: center;">
+        <a href="{{ url_for('main.settings') }}" class="back-link">< EXIT CORE</a>
+    </div>
+</div>
+{% endblock %}

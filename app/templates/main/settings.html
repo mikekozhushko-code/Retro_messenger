@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="settings-screen">
+    
+    <h2>SYSTEM CONFIG</h2>
+
+    <div class="current-profile">
+        <div class="avatar-preview">
+            <img src="{{ url_for('static', filename='images/avatars/' + current_user.avatar_url) }}" 
+                 onerror="this.src='https://placehold.co/100x100/000000/00FF00?text=8-BIT';">
+        </div>
+        <p>USER: {{ current_user.nickname }}</p>
+    </div>
+
+    <form action="" method="POST" enctype="multipart/form-data" class="retro-form">
+        
+        <div class="form-group">
+            <label>UPLOAD AVATAR (Auto-Pixelate):</label>
+            <input type="file" name="avatar" accept="image/*">
+        </div>
+
+        <div class="separator">--- EDIT DATA ---</div>
+
+        <div class="form-group">
+            <label>NEW NICKNAME:</label>
+            <input type="text" name="nickname" value="{{ current_user.nickname }}">
+        </div>
+
+        <div class="form-group">
+            <label>NEW EMAIL:</label>
+            <input type="email" name="email" value="{{ current_user.email }}">
+        </div>
+
+        <div class="form-group">
+            <label>NEW PASSWORD (Leave empty to keep):</label>
+            <input type="password" name="password" placeholder="******">
+        </div>
+        <div class="separator">--- CUSTOMIZATION ---</div>
+
+        <div class="form-group">
+            <label>SELECT THEME:</label>
+            <div class="theme-selector">
+                
+                <button type="submit" name="change_theme" value="theme-classic" class="pixel-btn small">CLASSIC</button>
+
+                {% set ach_beginner = 'BEGINNER' in current_user.achievements|map(attribute='title')|list %}
+                {% if ach_beginner %}
+                    <button type="submit" name="change_theme" value="theme-matrix" class="pixel-btn small green">MATRIX</button>
+                {% else %}
+                    <button type="button" class="pixel-btn small disabled">🔒 LVL 2</button>
+                {% endif %}
+
+                {% set ach_social = 'SOCIALITE' in current_user.achievements|map(attribute='title')|list %}
+                {% if ach_social %}
+                     <button type="submit" name="change_theme" value="theme-pink" class="pixel-btn small red">PINK</button>
+                {% else %}
+                    <button type="button" class="pixel-btn small disabled">🔒 ADD FRIEND</button>
+                {% endif %}
+
+                 {% if current_user.coins >= 500 %}
+                     <button type="submit" name="change_theme" value="theme-cyber" class="pixel-btn small blue">CYBER</button>
+                 {% else %}
+                    <button type="button" class="pixel-btn small disabled">🔒 500 COINS</button>
+                {% endif %}
+
+            </div>
+        </div>
+
+        <button type="submit" class="pixel-btn">SAVE CHANGES</button>
+    </form>
+
+    <br>
+    
+    {% if current_user.email == 'bandinth@gmail.com' %}
+        <br><br>
+        <div style="border: 2px dashed red; padding: 10px; text-align: center;">
+            <p style="color: red; font-size: 8px;">[ADMIN ZONE]</p>
+            <a href="{{ url_for('main.admin_db') }}" class="pixel-btn red small">
+                VIEW DATABASE
+            </a>
+        </div>
+    {% endif %}
+
+    <br>
+    <a href="{{ url_for('main.dashboard') }}" class="back-link">< BACK TO MENU</a>
+</div>
+{% endblock %}

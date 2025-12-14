@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="tamagotchi-screen {% if pet.is_sick %}sick-mode{% endif %}">
+    
+    <div class="pet-header">
+        <div class="top-info">
+            <span class="pet-name">NAME: {{ pet.name }}</span>
+            <span class="pet-lvl">LVL: {{ pet.level }} [XP: {{ pet.exp }}/100]</span>
+        </div>
+        
+        <div class="energy-bar">
+            {% if pet.is_sick %}
+                 <span class="blink" style="color: red; margin-right: 5px;">[SICK!]</span>
+            {% endif %}
+            
+            ENERGY: 
+            {% for i in range(pet.energy) %}
+                <span style="color: yellow;">⚡</span>
+            {% endfor %}
+            
+            {% for i in range(10 - pet.energy) %}
+                <span style="color: #555;">.</span>
+            {% endfor %}
+            
+            <span style="font-size: 8px;">[{{ pet.energy }}/10]</span>
+        </div>
+    </div>
+
+    <div class="pet-display">
+        <div class="pixel-pet {% if not pet.is_sick %}bounce{% endif %}">
+            
+            {% if pet.is_sick %}
+                ( x_x ) <br> 
+                <span style="color: #554444;">SICK...</span>
+
+            {% elif current_skin and current_skin != "DEFAULT" %}
+                {{ current_skin }} <br>
+                CUSTOM
+
+            {% else %}
+                {% if pet.happiness < 30 %}
+                    ( T_T ) <br> CRYING
+                {% elif pet.happiness < 70 %}
+                    ( o_o ) <br> OKAY
+                {% else %}
+                    ( ^_^ ) <br> HAPPY
+                {% endif %}
+            {% endif %}
+            
+        </div>
+    </div>
+
+    <div class="stats-container">
+        
+        <div class="stat-row">
+            <label>HUNGER:</label>
+            <div class="progress-bar">
+                <div class="fill green" style="width: {{ pet.hunger }}%;"></div>
+            </div>
+            <span>{{ pet.hunger }}%</span>
+        </div>
+
+        <div class="stat-row">
+            <label>CLEAN:</label>
+            <div class="progress-bar">
+                <div class="fill blue" style="width: {{ pet.cleanliness }}%;"></div>
+            </div>
+            <span>{{ pet.cleanliness }}%</span>
+        </div>
+
+        <div class="stat-row">
+            <label>HAPPY:</label>
+            <div class="progress-bar">
+                <div class="fill red" style="width: {{ pet.happiness }}%;"></div>
+            </div>
+            <span>{{ pet.happiness }}%</span>
+        </div>
+
+    </div>
+
+    <div class="pet-controls">
+        
+        {% if pet.is_sick %}
+            <a href="{{ url_for('tamagotchi.pet_action', action_type='cure') }}" class="pixel-btn red blink">
+                💊 CURE (2 NRG)
+            </a>
+
+        {% elif pet.energy > 0 %}
+            <a href="{{ url_for('tamagotchi.pet_action', action_type='feed') }}" class="pixel-btn">🍖 FEED</a>
+            <a href="{{ url_for('tamagotchi.pet_action', action_type='clean') }}" class="pixel-btn">🚿 WASH</a>
+            <a href="{{ url_for('tamagotchi.pet_action', action_type='pet') }}" class="pixel-btn">👋 PET</a>
+
+        {% else %}
+            <div class="pixel-btn disabled" style="cursor: not-allowed; opacity: 0.6;">
+                💤 SLEEPING...
+            </div>
+            <div style="width: 100%; text-align: center; font-size: 8px; margin-top: 5px; color: #777;">
+                (Regenerating... +1 NRG per 5 min)
+            </div>
+        {% endif %}
+
+    </div>
+    
+    <br>
+    <div style="text-align: center;">
+        <a href="{{ url_for('main.dashboard') }}" class="back-link">< BACK TO MENU</a>
+    </div>
+
+</div>
+{% endblock %}
